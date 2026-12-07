@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-32 -32 64 64">
+  <style>.o{stroke:#8A8D94}.c{fill:#1B1D22}@media (prefers-color-scheme:dark){.c{fill:#F1EFEA}}</style>
+  <ellipse class="o" rx="28" ry="12" transform="rotate(-28)" fill="none" stroke-width="3"/>
+  <circle class="c" r="8.5"/>
+  <circle cx="23.7" cy="-12.6" r="4.8" fill="#C8492A"/>
+</svg>

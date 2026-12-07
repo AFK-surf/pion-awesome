@@ -33,21 +33,21 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if git diff --quiet README.md; then
+          if git diff --quiet -- README.md assets site/data; then
             echo "Already up to date."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -B chore/sync-pion-packages
-          git add README.md
+          git add README.md assets site/data
           git commit -m "chore: sync official pion-packages catalog"
           git fetch origin chore/sync-pion-packages 2>/dev/null || true
           git push --force-with-lease origin chore/sync-pion-packages:chore/sync-pion-packages
           if ! gh pr list --head chore/sync-pion-packages --state open --json number --jq '.[0].number' | grep -q '[0-9]'; then
             gh pr create --base main --head chore/sync-pion-packages \
               --title "chore: sync official pion-packages catalog" \
-              --body "Automated sync of the Official Package Ecosystem section from AFK-surf/pion-packages catalog.json."
+              --body "Automated sync of the Official Packages section, banners and site data from AFK-surf/pion-packages catalog.json."
           fi
 
       - name: Warn if CI exceeded 60s
