@@ -1,0 +1,59 @@
+name: Sync Packages
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: sync-pion-packages
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    name: Sync pion-packages Catalog
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Record job start time
+        run: echo "JOB_START_EPOCH=$(date +%s)" >> "$GITHUB_ENV"
+
+      - uses: actions/checkout@v4
+
+      - name: Sync catalog and validate
+        run: |
+          python3 scripts/sync_packages.py --fetch
+          python3 scripts/check.py
+
+      - name: Open or update sync PR if changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet README.md; then
+            echo "Already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B chore/sync-pion-packages
+          git add README.md
+          git commit -m "chore: sync official pion-packages catalog"
+          git push --force-with-lease origin chore/sync-pion-packages:chore/sync-pion-packages
+          if ! gh pr list --head chore/sync-pion-packages --state open --json number --jq '.[0].number' | grep -q '[0-9]'; then
+            gh pr create --base main --head chore/sync-pion-packages \
+              --title "chore: sync official pion-packages catalog" \
+              --body "Automated sync of the Official Package Ecosystem section from AFK-surf/pion-packages catalog.json."
+          fi
+
+      - name: Warn if CI exceeded 60s
+        if: always()
+        run: |
+          ELAPSED=$(( $(date +%s) - ${JOB_START_EPOCH:-$(date +%s)} ))
+          echo "Job elapsed: ${ELAPSED}s"
+          if [ "$ELAPSED" -gt 60 ]; then
+            echo "::warning title=CI duration > 60s::sync took ${ELAPSED}s (target <= 60s, hard cap 180s)"
+          fi
