@@ -42,6 +42,7 @@ jobs:
           git checkout -B chore/sync-pion-packages
           git add README.md
           git commit -m "chore: sync official pion-packages catalog"
+          git fetch origin chore/sync-pion-packages 2>/dev/null || true
           git push --force-with-lease origin chore/sync-pion-packages:chore/sync-pion-packages
           if ! gh pr list --head chore/sync-pion-packages --state open --json number --jq '.[0].number' | grep -q '[0-9]'; then
             gh pr create --base main --head chore/sync-pion-packages \
