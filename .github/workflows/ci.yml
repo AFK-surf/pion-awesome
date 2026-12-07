@@ -24,8 +24,11 @@ jobs:
 
       - uses: actions/checkout@v4
 
-      - name: Validate formatting, hygiene, anchors, and public curated links
+      - name: Validate formatting, hygiene, anchors, site CSP rules, and public curated links
         run: python3 scripts/check.py --check-links
+
+      - name: Check generated README, banners and site data match data/ecosystem.json
+        run: python3 scripts/sync_packages.py --check
 
       - name: Check package catalog sync (advisory on PRs)
         run: |

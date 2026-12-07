@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Awesome Pion</title>
+<meta name="description" content="The Pion compiler, its official packages, the Invar GPU UI framework and the apps built with them.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/theme.js"></script>
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-row">
+    <a class="brand" href="#top" aria-label="Awesome Pion, top of page">
+      <svg class="mark" viewBox="-32 -32 64 64" aria-hidden="true"><ellipse class="mark-orbit" rx="28" ry="12" transform="rotate(-28)"/><circle class="mark-core" r="8.5"/><circle class="mark-dot" cx="23.7" cy="-12.6" r="4.6"/></svg>
+      <span>Awesome Pion</span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#apps">Apps</a>
+      <a href="#ecosystem">Ecosystem</a>
+      <a href="#packages">Packages</a>
+      <a href="#start">Quick start</a>
+    </nav>
+    <div class="nav-end">
+      <div class="seg" role="radiogroup" aria-label="Color theme">
+        <button type="button" role="radio" data-theme-choice="auto" aria-checked="true" title="Match system">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path class="fill" d="M8 2.5a5.5 5.5 0 0 1 0 11z"/></svg><span>Auto</span>
+        </button>
+        <button type="button" role="radio" data-theme-choice="light" aria-checked="false" title="Light">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></svg><span>Light</span>
+        </button>
+        <button type="button" role="radio" data-theme-choice="dark" aria-checked="false" title="Dark">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 9.6A5.6 5.6 0 0 1 6.4 2.8a5.6 5.6 0 1 0 6.8 6.8z"/></svg><span>Dark</span>
+        </button>
+      </div>
+      <a class="btn btn-quiet gh" href="https://github.com/AFK-surf/pion-awesome" aria-label="Awesome Pion on GitHub">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path class="fill" d="M8 .2a8 8 0 0 0-2.5 15.6c.4 0 .5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.4.7 0-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.5 7.5 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.7-3.6 3.9.3.3.5.8.5 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 8 .2z"/></svg>
+        <span>GitHub</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">The Pion ecosystem</p>
+        <h1>Everything built with&nbsp;Pion.</h1>
+        <p class="lead">The self-hosting compiler and its package registry, the Invar GPU UI framework, and the apps shipping on them. Public projects only; the package index syncs from the registry every day.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#packages">Browse packages</a>
+          <a class="btn" href="#apps">See the apps</a>
+        </div>
+        <div class="cmd" data-copy-scope>
+          <span class="cmd-prompt" aria-hidden="true">$</span>
+          <code data-copy-text>pionc init --template invar-app my_app</code>
+          <button type="button" class="icon-btn" data-copy aria-label="Copy command">
+            <svg class="i-copy" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="2"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg>
+            <svg class="i-check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>
+          </button>
+        </div>
+      </div>
+      <figure class="hero-shot">
+        <button type="button" class="shot" data-lightbox="invar-arc" aria-label="Enlarge the Invar Arc showcase">
+          <img class="only-light" src="assets/shots/invar-arc-light.webp" width="2000" height="1361" alt="Invar Arc showcase with category sidebar, theme console and live components">
+          <img class="only-dark" src="assets/shots/invar-arc-dark.webp" width="2000" height="1361" alt="Invar Arc showcase with category sidebar, theme console and live components" loading="lazy">
+        </button>
+        <figcaption>Invar Arc showcase, drawn at 2x by Invar's native renderer.</figcaption>
+      </figure>
+    </div>
+    <div class="wrap">
+      <dl class="metrics" id="metrics" aria-label="Ecosystem at a glance"></dl>
+    </div>
+  </section>
+
+  <section class="section" id="apps" aria-labelledby="apps-title">
+    <div class="wrap">
+      <header class="section-head">
+        <h2 id="apps-title">Built with Pion</h2>
+        <p class="lead">Apps written in Pion, from screenshot tools and a VR cinema player to a browser engine.</p>
+      </header>
+      <div class="gallery">
+        <div class="gallery-list" role="tablist" aria-label="Applications" aria-orientation="vertical" id="gallery-list"></div>
+        <div class="gallery-stage" role="tabpanel" id="gallery-stage" tabindex="0"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="ecosystem" aria-labelledby="eco-title">
+    <div class="wrap">
+      <header class="section-head">
+        <h2 id="eco-title">The ecosystem</h2>
+        <p class="lead">The toolchain, UI frameworks, specifications and proofs behind every app.</p>
+      </header>
+      <div class="eco" id="eco"></div>
+    </div>
+  </section>
+
+  <section class="section" id="packages" aria-labelledby="pkg-title">
+    <div class="wrap">
+      <header class="section-head">
+        <h2 id="pkg-title">Official packages</h2>
+        <p class="lead">Pure Pion, <code>World</code>-free and Wasm32-ready unless noted. Search by name, feature or keyword, then copy the install command.</p>
+      </header>
+      <div class="pkg-tools">
+        <label class="search">
+          <span class="sr-only">Search packages</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.75"/><path d="M10.5 10.5L14 14"/></svg>
+          <input id="pkg-q" type="search" autocomplete="off" spellcheck="false" placeholder="Search packages, e.g. http3, yaml, 证书">
+          <kbd aria-hidden="true">/</kbd>
+        </label>
+        <p class="pkg-count" id="pkg-count" aria-live="polite"></p>
+      </div>
+      <div class="chips" id="pkg-cats" role="group" aria-label="Filter by category"></div>
+      <ul class="pkg-list" id="pkg-list"></ul>
+      <div class="empty" id="pkg-empty" hidden>
+        <p class="empty-title">No packages match <span id="pkg-empty-q"></span>.</p>
+        <p>Try a protocol, format or algorithm name, or search all categories.</p>
+        <button type="button" class="btn" id="pkg-reset">Clear search and filters</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="start" aria-labelledby="start-title">
+    <div class="wrap start">
+      <div class="start-copy">
+        <h2 id="start-title">Quick start</h2>
+        <p class="lead">Every <code>pionc</code> command speaks JSON, so the same loop works for people and coding agents.</p>
+        <ol class="steps">
+          <li><span>Install a toolchain from the <a href="https://github.com/AFK-surf/pion/releases">Pion releases</a>.</span></li>
+          <li><span>Create a project, or a GUI app on Invar.</span></li>
+          <li><span>Add official packages from the registry.</span></li>
+          <li><span>Check, test and format with structured output.</span></li>
+        </ol>
+      </div>
+      <div class="code" data-copy-scope>
+        <div class="code-bar">
+          <span>Terminal</span>
+          <button type="button" class="btn btn-small" data-copy>
+            <svg class="i-copy" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="2"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg>
+            <svg class="i-check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>
+            <span data-copy-label>Copy</span>
+          </button>
+        </div>
+<pre data-copy-text><span class="c"># Create a project, or a GUI app on Invar</span>
+pionc init my_app
+pionc init --template invar-app my_gui_app
+
+<span class="c"># Find and add official packages</span>
+pionc search --json crypto
+pionc add json5
+
+<span class="c"># The machine-friendly edit-verify loop</span>
+pionc check --json .
+pionc test --json .
+pionc fmt --check --json .</pre>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-row">
+    <p>Awesome Pion is dedicated to the public domain under <a href="https://github.com/AFK-surf/pion-awesome/blob/main/LICENSE">CC0 1.0</a>. Package data comes from the <a href="https://github.com/AFK-surf/pion-packages/blob/main/catalog.json">pion-packages catalog</a>.</p>
+    <nav aria-label="Project links">
+      <a href="https://github.com/AFK-surf/pion-awesome">Source</a>
+      <a href="https://github.com/AFK-surf/pion-awesome/blob/main/CONTRIBUTING.md">Contribute</a>
+      <a href="https://github.com/AFK-surf/pion">Pion</a>
+    </nav>
+  </div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Screenshot">
+  <div class="lb-bar">
+    <p class="lb-title" id="lb-title"></p>
+    <div class="lb-actions">
+      <button type="button" class="icon-btn" id="lb-prev" aria-label="Previous screenshot"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5L5.5 8l4.5 4.5"/></svg></button>
+      <button type="button" class="icon-btn" id="lb-next" aria-label="Next screenshot"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"/></svg></button>
+      <button type="button" class="icon-btn" id="lb-close" aria-label="Close" autofocus><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+    </div>
+  </div>
+  <img id="lb-img" alt="">
+</dialog>
+</body>
+</html>

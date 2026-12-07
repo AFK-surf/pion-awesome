@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Validate Awesome Pion formatting, public hygiene, TOC anchors, and live links."""
+"""Validate Awesome Pion formatting, public hygiene, TOC anchors, site CSP rules and live links."""
 
 from __future__ import annotations
 
 import argparse
 import concurrent.futures
+import json
 import pathlib
 import re
 import sys
@@ -22,6 +23,65 @@ GENERIC_LEAK_PATTERNS = [
 ]
 
 LINK_RE = re.compile(r"\[([^\]]+)\]\((https?://[^)\s]+)\)")
+HTML_URL_RE = re.compile(r'(?:src|srcset|href)="(https?://[^"\s]+)"')
+LEAK_SCAN_SUFFIXES = (".md", ".yml", ".yaml", ".json", ".html", ".js", ".css", ".svg", ".py")
+
+# Served by .github/workflows/pages.yml once the site is deployed from main; a miss is a warning.
+PENDING_DEPLOY_PREFIXES = ("https://afk-surf.github.io/pion-awesome/",)
+
+SITE = ROOT / "site"
+SITE_FORBIDDEN = [
+    (re.compile(r"<script(?![^>]*\bsrc=)[^>]*>", re.I), "inline <script>"),
+    (re.compile(r"<style\b", re.I), "inline <style>"),
+    (re.compile(r"\sstyle\s*=", re.I), "inline style= attribute"),
+    (re.compile(r"\son[a-z]+\s*=", re.I), "inline event handler attribute"),
+]
+SITE_JS_FORBIDDEN = [
+    (re.compile(r"\.innerHTML\b|\.outerHTML\s*=|insertAdjacentHTML|document\.write|\beval\(|new Function\("), "unsafe DOM/eval API"),
+]
+
+
+def check_site() -> list[str]:
+    errors: list[str] = []
+    index = SITE / "index.html"
+    if not index.exists():
+        return ["site/index.html: missing"]
+    html = index.read_text(encoding="utf-8")
+    csp = re.search(r'http-equiv="Content-Security-Policy"\s+content="([^"]+)"', html)
+    if not csp:
+        errors.append("site/index.html: missing Content-Security-Policy meta tag")
+    else:
+        policy = csp.group(1)
+        for need in ("default-src 'none'", "script-src 'self'", "style-src 'self'"):
+            if need not in policy:
+                errors.append(f"site/index.html: CSP must contain {need}")
+        if "unsafe-" in policy:
+            errors.append("site/index.html: CSP must not allow unsafe-* sources")
+    for path in sorted(SITE.rglob("*.html")):
+        text = path.read_text(encoding="utf-8")
+        for pat, what in SITE_FORBIDDEN:
+            m = pat.search(text)
+            if m:
+                errors.append(f"{path.relative_to(ROOT)}: {what}: {m.group(0).strip()}")
+        for ref in re.findall(r'(?:src|href)="(?![a-z][a-z0-9+.-]*:|#)([^"]+)"', text):
+            if not (path.parent / ref.split("?")[0]).exists():
+                errors.append(f"{path.relative_to(ROOT)}: missing local file {ref}")
+    for path in sorted(SITE.rglob("*.js")):
+        text = path.read_text(encoding="utf-8")
+        for pat, what in SITE_JS_FORBIDDEN:
+            m = pat.search(text)
+            if m:
+                errors.append(f"{path.relative_to(ROOT)}: {what}: {m.group(0)}")
+    eco = SITE / "data" / "ecosystem.json"
+    if eco.exists():
+        data = json.loads(eco.read_text(encoding="utf-8"))
+        for group in data.get("groups", []):
+            for entry in group.get("entries", []):
+                for key in ("light", "dark"):
+                    rel = (entry.get("shots") or {}).get(key)
+                    if rel and not (SITE / rel).is_file():
+                        errors.append(f"site/data/ecosystem.json: {entry['name']}: missing site/{rel}")
+    return errors
 ANCHOR_RE = re.compile(r"\[([^\]]+)\]\(#([A-Za-z0-9_-]+)\)")
 HEADING_RE = re.compile(r"^(#{1,6})\s+(.+?)\s*$")
 
@@ -77,7 +137,7 @@ def main() -> int:
     for path in sorted(ROOT.rglob("*")):
         if not path.is_file() or ".git" in path.parts:
             continue
-        if path.suffix not in (".md", ".yml", ".yaml"):
+        if path.suffix not in LEAK_SCAN_SUFFIXES or path.name == "check.py":
             continue
         content = path.read_text(encoding="utf-8", errors="replace")
         for pat in GENERIC_LEAK_PATTERNS:
@@ -126,12 +186,12 @@ def main() -> int:
             in_pkg_block = False
 
         found = LINK_RE.findall(line)
-        for _, u in found:
+        for u in [u for _, u in found] + HTML_URL_RE.findall(line):
             all_urls.add(u)
             if not in_pkg_block:
                 curated_urls.add(u)
 
-        if line.startswith("- [") and found:
+        if (line.startswith("- [") or line.startswith("| [")) and found:
             first_url = found[0][1]
             if first_url in primary_urls:
                 errors.append(
@@ -140,12 +200,19 @@ def main() -> int:
             else:
                 primary_urls[first_url] = idx
 
-    # 5. Optional live unauthenticated link check (catches 404 / private repos)
+    # 5. Site rules: strict CSP, no inline script/style/handlers, local files exist
+    errors.extend(check_site())
+
+    # 6. Optional live unauthenticated link check (catches 404 / private repos)
     targets = all_urls if args.check_all_links else (curated_urls if args.check_links else set())
     if targets:
         with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
             for url, status in pool.map(check_url, sorted(targets)):
-                if status != 200:
+                if status == 200:
+                    continue
+                if url.startswith(PENDING_DEPLOY_PREFIXES):
+                    print(f"WARNING: not deployed yet ({status}): {url}", file=sys.stderr)
+                else:
                     errors.append(f"Link check failed ({status}): {url}")
 
     if errors:
