@@ -333,6 +333,24 @@
        "60 fps WebGPU, face tracking"
       ]
      ]
+    },
+    {
+     "id": "mujica",
+     "name": "Mujica Studio",
+     "url": "https://github.com/mujica-studio/mujica",
+     "site": "https://mujica.studio",
+     "kicker": "MIDI DAW and concert stage",
+     "summary": "Slate Dark digital audio workstation written in Pion on Invar, paired with an out-of-process Rust audio, SoundFont2, hardware MIDI and VST3/VST2 daemon (`mujica-engine`). Also compiles to Wasm32 + WebGL2 with a pure-Pion WASM AudioWorklet synthesizer and one-click performance publishing.",
+     "platforms": [
+      "Windows",
+      "macOS",
+      "Linux",
+      "Web"
+     ],
+     "shots": {
+      "light": "assets/shots/mujica-daw.webp",
+      "alt": "Mujica Studio Slate Dark DAW with multi-track arrangement timeline, library, inspector channel strips and docked Piano Roll"
+     }
     }
    ]
   },
