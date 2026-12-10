@@ -11,9 +11,16 @@ permissions:
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
+  ci-policy:
+    uses: AFK-surf/pion/.github/workflows/reusable-ci-policy.yml@38caa7f2d9f37575ba2c9fc0bd6abe768ee045cd
+    with:
+      policy-ref: 38caa7f2d9f37575ba2c9fc0bd6abe768ee045cd
+      max-timeout: 3
+      forbid-pr-cache-save: true
+
   validate:
     name: Validate Awesome List
     runs-on: ubuntu-latest
