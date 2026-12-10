@@ -12,7 +12,7 @@
   <text x="74" y="282" fill="#5B5F68" font-size="21">and the apps built with them.</text>
   <line x1="726" y1="64" x2="726" y2="296" stroke="#E6E3DC"/>
   <line x1="790" y1="180" x2="1210" y2="180" stroke="#E6E3DC"/>
-  <text x="790" y="118" fill="#1B1D22" font-size="44" font-weight="500" letter-spacing="-1">117</text>
+  <text x="790" y="118" fill="#1B1D22" font-size="44" font-weight="500" letter-spacing="-1">146</text>
   <text x="790" y="146" fill="#5B5F68" font-size="16">Official packages</text>
   <text x="1010" y="118" fill="#1B1D22" font-size="44" font-weight="500" letter-spacing="-1">259</text>
   <text x="1010" y="146" fill="#5B5F68" font-size="16">UI components</text>
