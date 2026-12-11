@@ -42,7 +42,7 @@
         {
           "name": "pion-packages",
           "url": "https://github.com/AFK-surf/pion-packages",
-          "summary": "The 117 official pure-Pion packages and the git-index registry behind `pionc search` and `pionc add`."
+          "summary": "The official pure-Pion packages and the git-index registry behind `pionc search` and `pionc add`."
         },
         {
           "name": "pion-textmate",
