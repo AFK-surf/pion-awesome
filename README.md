@@ -65,7 +65,7 @@ The compiler, its releases, the package registry and editor grammar.
 | --- | --- |
 | [Pion](https://github.com/AFK-surf/pion) | Self-hosting compiler `pionc` with an embedded QBE/PIR backend, a `<64 KB` C11 runtime, global content-addressed build cache, biased reference counting, `World` capabilities, built-in profiler and the Lean 4 `#verify` extractor. |
 | [Pion releases](https://github.com/AFK-surf/pion/releases) | Prebuilt toolchains and release artifacts. |
-| [pion-packages](https://github.com/AFK-surf/pion-packages) | The 117 official pure-Pion packages and the git-index registry behind `pionc search` and `pionc add`. |
+| [pion-packages](https://github.com/AFK-surf/pion-packages) | The official pure-Pion packages and the git-index registry behind `pionc search` and `pionc add`. |
 | [pion-textmate](https://github.com/AFK-surf/pion-textmate) | TextMate grammar (`source.pion`) for editor highlighting and GitHub Linguist. |
 
 ## UI Frameworks & Components
